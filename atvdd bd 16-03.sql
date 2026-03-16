@@ -64,3 +64,63 @@ create table matricula(
   constraint fk_aluno_matricula foreign key(id_aluno)
   references aluno(id_aluno)
 );
+
+alter table aluno
+add endereco varchar(200);
+
+alter table turma
+add sala varchar(10);
+
+alter table professor
+modify telefone varchar(20);
+
+alter table aluno
+add email_institucional varchar(100);
+
+alter table responsavel
+drop column email;
+
+-- Parte 3
+insert into aluno (nome, data_nascimento, cpf, telefone, email)
+values ('João Silva','2005-08-15','123.456.789-00','99999-9999','joao@email.com');
+
+insert into curso (nome_curso, nivel, carga_horaria)
+values ('Informática','Técnico',1200);
+
+insert into turma (nome_turma, ano_letivo, turno, id_curso)
+values ('INFO2026',2026,'Noturno',1);
+
+insert into disciplina (nome_disciplina, carga_horaria, id_curso)
+values ('Banco de Dados',80,1);
+
+insert into professor (nome, cpf, telefone, email, especialidade)
+values ('Carlos Souza','98765432100','98888-8888','carlos@email.com','Banco de Dados');
+
+insert into matricula (data_matricula, status, id_aluno, id_turma)
+values ('2026-02-10','Ativa',1,1);
+
+-- Parte 4
+update aluno set telefone = '97777-7777'
+where id_aluno = 1;
+
+update curso set nome_curso = 'Técnico em Informática'
+where id_curso = 1;
+
+update matricula set status = 'Trancada'
+where id_matricula = 1;
+
+update turma set turno = 'Vespertino'
+where id_turma = 1;
+
+-- Parte 5
+delete from aluno
+where id_aluno = 5;
+
+delete from disciplina
+where id_disciplina = 1;
+
+delete from matricula
+where status = 'Cancelada';
+
+delete from professor
+where id_professor = 3;
